@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Vocabulary Practice — C1 Interactive</title>
+<style>
+/* ------------------------------ */
+/* BASE STYLES */
+/* ------------------------------ */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    color: #222;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.matching-item {
+    margin: 10px 0;
+}
+
+select, input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.gap-input {
+    width: 260px;
+}
+
+button {
+    padding: 12px 18px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #555;
+}
+
+.hidden {
+    display: none;
+}
+
+.answer-box {
+    background: #eee;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+
+/* ------------------------------ */
+/* MOBILE ADAPTATION */
+/* ------------------------------ */
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+        font-size: 17px;
+    }
+
+    .section {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 21px;
+        margin-top: 10px;
+    }
+
+    p, li {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    select, .gap-input, button {
+        width: 100%;
+        font-size: 17px;
+        padding: 12px;
+        margin-top: 8px;
+    }
+
+    .answer-box {
+        font-size: 17px;
+        padding: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    body { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<h1>C1 Vocabulary Interactive Practice</h1>
+
+<!-- ЭТАП 1 -->
+<div class="section">
+<h2>Этап 1 — Context Reading</h2>
+<p>
+Maya had always considered herself a <b>recovering people pleaser</b>, but lately she felt she was slipping back into old habits. Last week, during a team meeting, she tried to set boundaries, yet her colleague Liam suddenly went <b>off on a tangent</b> about how “some people lack <b>agency</b> at work,” which caught her completely <b>off guard</b>.<br><br>
+After the meeting, Maya went home and started <b>introspecting</b>, trying to figure out what exactly made her react so strongly. She suspected her <b>disorganized attachment</b> might be the real <b>culprit</b>, especially since she often <b>comes across as</b> confident while secretly craving reassurance.<br><br>
+To clear her head, she visited the city’s new <b>observation deck</b>, hoping the view would help her <b>mull over</b> everything. Instead, she got <b>ghosted</b> by her friend who had promised to join her but never showed up.<br><br>
+On the bright side, she ran into a street artist who had risen from <b>obscurity</b> after one of his murals went viral. He told her that sometimes people just get stuck <b>in a rut</b> and need a small push — but not to <b>push themselves to extremes</b>. His words felt like <b>exhibit A</b> of unexpected wisdom.<br><br>
+Walking home, Maya felt a renewed sense of clarity. Maybe the <b>premise</b> she’d been living by — that she must always be agreeable — had lost its <b>legitimacy</b>. Maybe it was time to <b>assemble</b> a new version of herself, one that understood what truly made her <b>tick</b>.
+</p>
+</div>
+
+<!-- ЭТАП 2 -->
+<div class="section">
+<h2>Этап 2 — Matching (Word → Definition)</h2>
+
+<p><b>BOX:</b> A. A sudden shift to an unrelated topic
+B. To examine one’s own thoughts
+C. Acting without caution
+D. A chaotic, inconsistent pattern of relating to others
+E. A prime example proving a point
+F. A substance believed to lead to harder drugs
+G. When someone suddenly stops responding
+H. The state of being stuck in monotony
+I. Being lawful, valid, or accepted
+J. The person or thing responsible for a problem</p>
+
+
+<div id="matching2"></div>
+
+<button onclick="checkMatching2()">Check answers</button>
+<div id="result2"></div>
+</div>
+
+<script>
+const matching2Data = [
+    ["disorganized attachment", "A chaotic, inconsistent pattern of relating to others"],
+    ["culprit", "The person or thing responsible for a problem"],
+    ["gateway drug", "A substance believed to lead to harder drugs"],
+    ["legitimacy", "Being lawful, valid, or accepted"],
+    ["go off on a tangent", "A sudden shift to an unrelated topic"],
+    ["get ghosted", "When someone suddenly stops responding"],
+    ["be in a rut", "The state of being stuck in monotony"],
+    ["recklessness", "Acting without caution"],
+    ["exhibit A", "A prime example proving a point"],
+    ["introspect", "To examine one’s own thoughts"]
+];
+
+function renderMatching2() {
+    const container = document.getElementById("matching2");
+    matching2Data.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "matching-item";
+        div.innerHTML = `${i+1}. <b>${item[0]}</b> 
+            <select id="m2_${i}">
+                <option value="">— choose —</option>
+                ${matching2Data.map((d, idx) => `<option value="${idx}">${String.fromCharCode(65+idx)}</option>`).join("")}
+            </select>`;
+        container.appendChild(div);
+    });
+}
+renderMatching2();
+
+function checkMatching2() {
+    let correct = 0;
+    matching2Data.forEach((item, i) => {
+        const sel = document.getElementById("m2_"+i).value;
+        if (parseInt(sel) === i) correct++;
+    });
+    document.getElementById("result2").innerHTML =
+        `<p>You got <b>${correct}/10</b> correct.</p>`;
+}
+</script>
+
+<!-- ЭТАП 3 -->
+<div class="section">
+<h2>Этап 3 — Matching (Word → Situation)</h2>
+
+<p><b>BOX:</b> disorganized attachment / stand in / legible / standoff / catch someone off guard / push something to extremes / agency / mull over / come across (as)</p>
+
+<div id="matching3"></div>
+<button onclick="checkMatching3()">Check answers</button>
+<div id="result3"></div>
+</div>
+
+<script>
+const matching3Data = [
+    ["stand in", "Your friend asks you to replace them at a meeting"],
+    ["legible", "Handwriting is barely readable"],
+    ["standoff", "Two departments refuse to compromise"],
+    ["catch someone off guard", "Someone asks a personal question unexpectedly"],
+    ["mull over", "You need time to think carefully"],
+    ["come across (as)", "A person seems confident"],
+    ["agency", "Therapist helps regain control"],
+    ["push something to extremes", "Someone trains so hard they injure themselves"],
+    ["disorganized attachment", "A person wants closeness but fears it"]
+];
+
+function renderMatching3() {
+    const container = document.getElementById("matching3");
+    matching3Data.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "matching-item";
+        div.innerHTML = `${i+1}. ${item[1]}
+            <select id="m3_${i}">
+                <option value="">— choose —</option>
+                ${matching3Data.map((d, idx) => `<option value="${idx}">${d[0]}</option>`).join("")}
+            </select>`;
+        container.appendChild(div);
+    });
+}
+renderMatching3();
+
+function checkMatching3() {
+    let correct = 0;
+    matching3Data.forEach((item, i) => {
+        const sel = document.getElementById("m3_"+i).value;
+        if (matching3Data[sel] && matching3Data[sel][0] === item[0]) correct++;
+    });
+    document.getElementById("result3").innerHTML =
+        `<p>You got <b>${correct}/9</b> correct.</p>`;
+}
+</script>
+
+<!-- ЭТАП 4 -->
+<div class="section">
+<h2>Этап 4 — Gap Filling</h2>
+
+<p><b>BOX:</b> obscurity / assemble / premise / gateway drug / veer off / recovering people pleaser / observation deck / make someone tick / recklessness</p>
+
+<div id="gap4"></div>
+<button onclick="checkGap4()">Check answers</button>
+<div id="result4"></div>
+</div>
+
+<script>
+const gap4Data = [
+    ["The documentary’s whole ___ was that modern life disconnects us from nature.", "premise"],
+    ["He tried to explain his point, but he kept ___ and confusing everyone.", "veer off"],
+    ["After years of being a ___, she finally learned to say “no”.", "recovering people pleaser"],
+    ["The new artist rose from complete ___ after a celebrity reposted his work.", "obscurity"],
+    ["Many experts argue that vaping can act as a ___.", "gateway drug"],
+    ["His ___ during the road trip scared everyone.", "recklessness"],
+    ["They managed to ___ the new wardrobe in under two hours.", "assemble"],
+    ["Visiting the ___ at sunset always helps me clear my mind.", "observation deck"],
+    ["She loves figuring out what makes people ___.", "tick"]
+];
+
+function renderGap4() {
+    const container = document.getElementById("gap4");
+    gap4Data.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.innerHTML = `${i+1}. ${item[0].replace("___", `<input class="gap-input" id="g4_${i}">`)}`;
+        container.appendChild(div);
+    });
+}
+renderGap4();
+
+function checkGap4() {
+    let correct = 0;
+    gap4Data.forEach((item, i) => {
+        const val = document.getElementById("g4_"+i).value.trim().toLowerCase();
+        if (val === item[1]) correct++;
+    });
+    document.getElementById("result4").innerHTML =
+        `<p>You got <b>${correct}/9</b> correct.</p>`;
+}
+</script>
+
+<!-- ЭТАП 5 -->
+<div class="section">
+<h2>Этап 5 — Keyword Transformations</h2>
+
+<p>Use the vocabulary in brackets:</p>
+<ol>
+<li>I didn’t expect the question at all.
+<b>GUARD </b>
+The question __________________________.</li>
+<li>He suddenly started talking about his childhood instead of the topic.
+<b>TANGENT </b>
+He suddenly __________________________.</li>
+<li>She stopped answering my messages after our date.
+<b>GHOSTED </b>
+After our date, __________________________.</li>
+<li>His messy desk is a perfect example of his chaotic habits.
+<b>EXHIBIT  </b>
+His messy desk __________________________.</li>
+</li>The negotiations ended with no progress on either side.
+<b>STANDOFF  </b>
+The negotiations __________________________.</li>
+</ol>
+
+<p>Click to reveal answers:</p>
+
+<button onclick="document.getElementById('kwAnswers').classList.toggle('hidden')">Show / Hide</button>
+
+<div id="kwAnswers" class="hidden answer-box">
+1. caught me off guard<br>
+2. went off on a tangent<br>
+3. I got ghosted<br>
+4. is exhibit A<br>
+5. ended in a standoff<br>
+</div>
+</div>
+
+<!-- ЭТАП 6 -->
+<div class="section">
+<h2>Этап 6 — Collocations & Chunks</h2>
+<p>Все коллокации отображаются как справочник:</p>
+
+<ul>
+<li><b>disorganized attachment</b> — have / develop /struggle with / signs of / patterns of ...</li>
+<li><b>recovering people pleaser</b> — become / boundaries of / ..... mindset </li>
+<li><b>culprit</b> — identify ... / the main/likely culprit / the culprit behind</li>
+<li><b>go off on a tangent</b> — tend to ..... / conversation went .... </li>
+<li><b>mull over</b> — mull over an idea / still mulling it over/ need time to mull things over </li>
+<li><b>come across (as)</b> — come across as confident / unintentionally come across as</li>
+<li><b>be in a rut</b> — feel stuck / get out of / fall into</li>
+<li><b>push something to extremes</b> — push workouts to extremes/push yourself to extremes
+/push habits to extremes</li>
+<li><b>make someone tick</b> — understand / figure out / curious about ....</li>
+</ul>
+</div>
+
+<!-- ЭТАП 7 -->
+<div class="section">
+<h2>Этап 7 — Speaking Questions</h2>
+<p>Use the vocabulary in brackets:</p>
+<ol>
+<li>Have you ever felt you were in a rut? What helped you get out of it? (be in a rut)</li>
+<li>Do you know someone who tends to go off on a tangent? (go off on a tangent)</li>
+<li>What’s something you still need to mull over? (mull over)</li>
+<li>What kind of people do you find fascinating? (make someone tick)</li>
+</ol>
+</div>
+
+</body>
+</html>
